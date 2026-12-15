@@ -3,16 +3,16 @@ function classifyComment(comment){
 
     if(
         text.includes("price") ||    
-        text.include("price ?") ||
-        text.include("kitne ka hai") ||
-        text.include("कितने का है ")
+        text.includes("price ?") ||
+        text.includes("kitne ka hai") ||
+        text.includes("कितने का है ")
     ){
         return "PRICE";
     }
     if(
-        text.include("link") ||
-        text.include("buy") ||
-        text.include("order")
+        text.includes("link") ||
+        text.includes("buy") ||
+        text.includes("order")
     ){
         return "LINK";
     }
