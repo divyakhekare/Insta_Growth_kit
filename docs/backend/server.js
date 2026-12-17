@@ -63,6 +63,6 @@ const server = http.createServer((req, res) => {
     }));
 });
 
-server.listen(3002, () => {
+server.listen(3003, () => {
     console.log("Server running at http://localhost:3002");
 });
