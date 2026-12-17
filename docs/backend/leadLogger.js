@@ -7,7 +7,7 @@ function logLead(lead) {
     let leads = [];
 
     if (fs.existsSync(filePath)) {
-        leads = JSON.parse(fs.readFileSync(filePath,"utfg"));
+        leads = JSON.parse(fs.readFileSync(filePath,"utf8"));
     }
 
     leads.push({
