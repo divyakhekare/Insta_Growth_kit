@@ -3,6 +3,7 @@ const http = require("http");
 const classifyComment = require("./commentClassifier.js");
 const canReply = require("../replyGuard.js");
 const logLead = require("./leadLogger.js");
+const getReply = require("./replyTemplates.js");
 
 const server = http.createServer((req, res) => {
     res.setHeader("Content-Type", "application/json");
@@ -41,7 +42,9 @@ const server = http.createServer((req, res) => {
                 res.end(JSON.stringify({
                     status: "success",
                     commentType,
-                    replyAllowed
+                    replyAllowed,
+                    suggestedReply: replyAllowed ?
+                getReply(commentType): null
                 }));
 
             } catch (error) {
@@ -63,6 +66,6 @@ const server = http.createServer((req, res) => {
     }));
 });
 
-server.listen(3003, () => {
+server.listen(3004, () => {
     console.log("Server running at http://localhost:3002");
 });

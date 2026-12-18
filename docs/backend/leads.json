@@ -10,5 +10,23 @@
     "comment": "PRICE",
     "product": "Demo Product",
     "createdAt": "2026-12-17T10:02:44.962Z"
+  },
+  {
+    "username": "demo_user",
+    "comment": "Price please",
+    "product": "Demo Product",
+    "createdAt": "2026-12-18T16:28:32.507Z"
+  },
+  {
+    "username": "demo_user",
+    "comment": "Price please",
+    "product": "Demo Product",
+    "createdAt": "2026-12-18T17:11:50.298Z"
+  },
+  {
+    "username": "demo_user",
+    "comment": "send me link",
+    "product": "Demo Product",
+    "createdAt": "2026-12-18T17:13:59.679Z"
   }
 ]
