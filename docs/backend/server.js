@@ -1,4 +1,5 @@
 const http = require("http");
+const generateAdImage = require("./adImageGenerator.js")
 
 const classifyComment = require("./commentClassifier.js");
 const canReply = require("../replyGuard.js");
@@ -58,6 +59,18 @@ const server = http.createServer((req, res) => {
 
         return;
     }
+    const fs = require("fs");
+const path = require("path");
+
+function escapeXml(text) {
+  return String(text).replace(/[<>&'"]/g, (char) => ({
+    "<": "&lt;",
+    ">": "&gt;",
+    "&": "&amp;",
+    "'": "&apos;",
+    '"': "&quot;"
+  })[char]);
+}
 
     res.writeHead(404);
     res.end(JSON.stringify({
