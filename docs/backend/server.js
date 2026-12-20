@@ -59,17 +59,40 @@ const server = http.createServer((req, res) => {
 
         return;
     }
-    const fs = require("fs");
-const path = require("path");
+    if (req.url === "/generate-ad" && req.method === "POST") {
+        let body = "";
 
-function escapeXml(text) {
-  return String(text).replace(/[<>&'"]/g, (char) => ({
-    "<": "&lt;",
-    ">": "&gt;",
-    "&": "&amp;",
-    "'": "&apos;",
-    '"': "&quot;"
-  })[char]);
+        req.on("data", chunk => {
+            body += chunk;
+});
+req.on("end",() => {
+    try {
+        const data = JSON.parse(body);
+
+        generateAdImage(
+            data.productName || "Glow Serum",
+            data.tagline || "Glow Naturally Every Day"
+        );
+
+        res.writeHead(200, {
+            "Content-Type":"application/json"
+        });
+        
+        res.end(JSON.stringify({
+          status:"success",
+          message:"Ad generated successfully!"  
+        }));
+        
+    } catch (error) {
+        res.writeHead(400);
+        res.end(JSON.stringify({
+            status:"error",
+            message: "Ad generation failed"
+        }));
+    }
+});
+
+return;
 }
 
     res.writeHead(404);
@@ -79,6 +102,6 @@ function escapeXml(text) {
     }));
 });
 
-server.listen(3004, () => {
-    console.log("Server running at http://localhost:3002");
+server.listen(3005, () => {
+    console.log("Server running at http://localhost:3004");
 });
