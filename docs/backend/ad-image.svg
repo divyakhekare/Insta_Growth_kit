@@ -22,20 +22,28 @@
     fill="#AD1457" font-family="Arial">
       THE GLOW EDIT
     </text>
-
+    
     <circle cx="540" cy="470" r="190"
     fill="#F8BBD0"/>
 
     <text x="540" y="490" text-anchor="middle"
     font-size="65" font-weight="bold"
     fill="#880E4F" font-family="Arial">
-      Hair Care Oil
+    <image
+  href="images/product.png"
+  x="340"
+  y="260"
+  width="400"
+  height="190"
+  preserveAspectRatio="xMidYMid meet"
+/>
+      Faces Cream
     </text>
 
     <text x="540" y="750" text-anchor="middle"
     font-size="38" fill="#880E4F"
     font-family="Arial">
-      Healthy Hair, Happy You
+      Feel Fresh Every Day
     </text>
 
     <rect x="350" y="820" width="380" height="85"

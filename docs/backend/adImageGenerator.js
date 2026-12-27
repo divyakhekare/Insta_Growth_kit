@@ -2,74 +2,88 @@ const fs = require("fs");
 const path = require("path");
 
 function escapeXml(text) {
-  return String(text).replace(/[<>&'"]/g, (char) => ({
-    "<": "&lt;",
-    ">": "&gt;",
-    "&": "&amp;",
-    "'": "&apos;",
-    '"': "&quot;"
-  })[char]);
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
 }
 
 function generateAdImage(productName, tagline) {
-  const product = escapeXml(productName);
-  const message = escapeXml(tagline);
+    const product = escapeXml(productName);
+    const message = escapeXml(tagline);
 
-  const svg = `
-  <svg width="1080" height="1080"
-  xmlns="http://www.w3.org/2000/svg">
+    const svg = `
+    <svg width="1080" height="1080" xmlns="http://www.w3.org/2000/svg">
 
-    <defs>
-      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#FCE4EC"/>
-        <stop offset="100%" stop-color="#F8BBD0"/>
-      </linearGradient>
-    </defs>
+        <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f8dce8"/>
+                <stop offset="100%" stop-color="#f5b8d0"/>
+            </linearGradient>
+        </defs>
 
-    <rect width="1080" height="1080" fill="url(#bg)"/>
+        <rect width="1080" height="1080" fill="url(#bg)"/>
 
-    <circle cx="100" cy="100" r="90" fill="#FFFFFF" opacity="0.3"/>
-    <circle cx="970" cy="950" r="130" fill="#FFFFFF" opacity="0.3"/>
+        <rect x="100" y="100" width="880" height="880"
+            rx="45" fill="#fffafc"/>
 
-    <rect x="90" y="90" width="900" height="900"
-    rx="45" fill="#FFFFFF" opacity="0.85"/>
+        <circle cx="540" cy="480" r="210" fill="#f3c4d5"/>
 
-    <text x="540" y="220" text-anchor="middle"
-    font-size="35" letter-spacing="8"
-    fill="#AD1457" font-family="Arial">
-      THE GLOW EDIT
-    </text>
+        <text x="540" y="250"
+            text-anchor="middle"
+            font-size="55"
+            letter-spacing="8"
+            fill="#88445f"
+            font-family="Arial">
+            THE GLOW EDIT
+        </text>
 
-    <circle cx="540" cy="470" r="190"
-    fill="#F8BBD0"/>
+        <text x="540" y="510"
+            text-anchor="middle"
+            font-size="65"
+            font-weight="bold"
+            fill="#9b2457"
+            font-family="Arial">
+            ${product}
+        </text>
 
-    <text x="540" y="490" text-anchor="middle"
-    font-size="65" font-weight="bold"
-    fill="#880E4F" font-family="Arial">
-      ${product}
-    </text>
+        <text x="540" y="750"
+            text-anchor="middle"
+            font-size="40"
+            fill="#604b55"
+            font-family="Arial">
+            ${message}
+        </text>
 
-    <text x="540" y="750" text-anchor="middle"
-    font-size="38" fill="#880E4F"
-    font-family="Arial">
-      ${message}
-    </text>
+        <rect x="350" y="820" width="380" height="85"
+            rx="42" fill="#c2185b"/>
 
-    <rect x="350" y="820" width="380" height="85"
-    rx="42" fill="#AD1457"/>
+        <text x="540" y="875"
+            text-anchor="middle"
+            font-size="38"
+            font-weight="bold"
+            fill="#ffffff"
+            font-family="Arial">
+            SHOP NOW
+        </text>
 
-    <text x="540" y="875" text-anchor="middle"
-    font-size="35" font-weight="bold"
-    fill="#FFFFFF" font-family="Arial">
-      SHOP NOW
-    </text>
+    </svg>`;
 
-  </svg>`;
+    const fileName = productName
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
 
-  const outputPath = path.join(__dirname, "ad-image.svg");
-  fs.writeFileSync(outputPath, svg);
+    const outputPath = path.join(
+        __dirname,
+        `${fileName}-ad.svg`
+    );
 
-  console.log("Professional Instagram Ad created!");
+    fs.writeFileSync(outputPath, svg);
+
+    console.log(`Ad created: ${fileName}-ad.svg`);
 }
 
 module.exports = generateAdImage;
