@@ -102,6 +102,6 @@ return;
     }));
 });
 
-server.listen(3005, () => {
-    console.log("Server running at http://localhost:3004");
+server.listen(3006, () => {
+    console.log("Server running at http://localhost:3006");
 });

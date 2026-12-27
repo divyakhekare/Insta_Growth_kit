@@ -1,12 +1,12 @@
 async function testComment() {
-    const response = await fetch("http://localhost:3004/comment", {
+    const response = await fetch("http://localhost:3006/comment", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
             username: "demo_user",
-            comment: "send me link",
+            comment: "nice product",
             product: "Demo Product"
         })
     });
