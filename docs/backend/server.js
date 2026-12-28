@@ -29,12 +29,13 @@ const server = http.createServer((req, res) => {
                 const data = JSON.parse(body);
 
                 const commentType = classifyComment(data.comment || "");
-                const replyAllowed = canReply(commentType);
+                const replyAllowed = canReply(commentType, data.commentId);
 
                 if (replyAllowed) {
                     logLead({
                         username: data.username || "unknown",
                         comment: data.comment || "",
+                        commentId: data.commentId,
                         product: data.product || "Demo Product"
                     });
                 }

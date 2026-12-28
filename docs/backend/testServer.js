@@ -1,6 +1,6 @@
 const http = require("http");
 
-http.get("http:/localhost:3002/health", (res) => { 
+http.get("http:/localhost:3006/health", (res) => { 
     let data ="";
     res.on("data", (chunk) => {
         data += chunk;
