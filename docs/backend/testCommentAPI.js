@@ -6,7 +6,7 @@ async function testComment() {
         },
         body: JSON.stringify({
             username: "demo_user",
-            comment: "nice product",
+            comment: "send me link",
             product: "Demo Product"
         })
     });
@@ -15,5 +15,5 @@ async function testComment() {
     console.log("Response:", await response.text());
 }
 
-testComment().catch(erroe => console.log("Error:",error.message));
+testComment().catch(error => console.log("Error:",error.message));
 
